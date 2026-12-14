@@ -1,0 +1,23 @@
+# Copia este fichero a config.yaml y ajusta las rutas a tu equipo.
+# config.yaml NO se versiona (está en .gitignore): puede contener rutas personales.
+#
+# Las rutas relativas de data.base_path se resuelven desde la raíz del repositorio.
+
+data:
+  # Carpeta donde están tus CSV/Excel. Puede ser una ruta de Drive o de red.
+  # En macOS/Linux: "/Users/tu-usuario/Drive/datos-banca"
+  # En Windows: "C:/Users/tu-usuario/Drive/datos-banca"
+  base_path: "./data/sample"
+  tipos_interes: "tipos_interes.csv"
+  catalogo_productos: "catalogo_productos.csv"
+
+gemini:
+  # Ruta donde Gemini carga las skills/instrucciones en tu máquina.
+  # Déjalo vacío hasta confirmar el mecanismo en docs/gemini-integracion.md.
+  skills_path: ""
+
+ranking:
+  # Fichero versionado con perfiles, pesos y filtros.
+  criteria: "config/criterios.yaml"
+  # Perfil por defecto si no se pasa --profile.
+  profile: "ahorro"

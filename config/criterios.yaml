@@ -1,0 +1,68 @@
+# Criterios de ranking versionados.
+#
+# Cambiar un peso o un filtro aquí deja historial en git (diff revisable).
+# El ranking SOLO lo calcula scripts/rank_options.py; el asistente lo presenta.
+#
+# direction: "max" = mayor es mejor; "min" = menor es mejor.
+#   También se aceptan "mayor" y "menor".
+# filters: "equals" (igualdad), "max" (valor <= max), "min" (valor >= min).
+#   Las filas con el valor del filtro ausente se excluyen y se explican.
+# missing_values: "exclude" (por defecto) descarta la opción y la lista como
+#   excluida; "penalize" la mantiene con 0 puntos en ese criterio.
+# Los pesos no necesitan sumar 1: la puntuación se normaliza por la suma.
+
+missing_values: exclude
+normalization: min_max
+
+profiles:
+  ahorro:
+    dataset: catalogo_productos
+    missing_values: exclude
+    filters:
+      - column: categoria
+        equals: ahorro
+      - column: disponible
+        equals: true
+      - column: importe_minimo_eur
+        max: 10000
+    criteria:
+      - id: rentabilidad
+        label: Rentabilidad (TIN)
+        column: tin_anual_pct
+        direction: max
+        weight: 0.5
+      - id: plazo
+        label: Plazo (meses)
+        column: plazo_meses
+        direction: min
+        weight: 0.3
+      - id: riesgo
+        label: Riesgo (1 bajo - 3 alto)
+        column: riesgo_nivel
+        direction: min
+        weight: 0.2
+
+  hipotecas:
+    dataset: catalogo_productos
+    missing_values: exclude
+    filters:
+      - column: categoria
+        equals: hipoteca
+      - column: disponible
+        equals: true
+    criteria:
+      - id: coste
+        label: Tipo de interés (menor mejor)
+        column: tin_anual_pct
+        direction: min
+        weight: 0.6
+      - id: plazo
+        label: Plazo (menor mejor)
+        column: plazo_meses
+        direction: min
+        weight: 0.2
+      - id: riesgo
+        label: Riesgo (1 bajo - 3 alto)
+        column: riesgo_nivel
+        direction: min
+        weight: 0.2

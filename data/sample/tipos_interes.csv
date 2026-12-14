@@ -1,0 +1,13 @@
+producto_id,producto,fecha,tin_anual_pct
+P001,Cuenta Ahorro Demo,2026-01-31,1.20
+P002,Cuenta Ahorro Plus Demo,2026-01-31,1.45
+P003,Depósito 6M Demo,2026-01-31,2.10
+P004,Depósito 12M Demo,2026-01-31,2.60
+P005,Depósito 24M Demo,2026-01-31,2.95
+P006,Fondo Conservador Demo,2026-01-31,2.30
+P007,Hipoteca Fija 20A Demo,2026-01-31,3.10
+P008,Hipoteca Fija 30A Demo,2026-01-31,3.45
+P009,Hipoteca Variable Demo,2026-01-31,2.85
+P010,Hipoteca Mixta Demo,2026-01-31,2.95
+P011,Cuenta Ahorro Joven Demo,2026-01-31,
+P012,Depósito 36M Demo,2026-01-31,3.15

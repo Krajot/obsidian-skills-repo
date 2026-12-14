@@ -1,0 +1,17 @@
+producto_id,nombre,categoria,tipo,plazo_meses,tin_anual_pct,riesgo_nivel,importe_minimo_eur,liquidez,disponible,notas
+P001,Cuenta Ahorro Demo,ahorro,cuenta,0,1.20,1,0,inmediata,true,Cuenta de ejemplo con disponibilidad inmediata
+P002,Cuenta Ahorro Plus Demo,ahorro,cuenta,0,1.45,1,3000,inmediata,true,Requiere saldo mínimo de ejemplo
+P003,Depósito 6M Demo,ahorro,deposito,6,2.10,1,1000,penalizada,true,Depósito a plazo corto de ejemplo
+P004,Depósito 12M Demo,ahorro,deposito,12,2.60,1,2500,penalizada,true,Depósito a un año de ejemplo
+P005,Depósito 24M Demo,ahorro,deposito,24,2.95,1,5000,penalizada,true,Depósito a dos años de ejemplo
+P006,Fondo Conservador Demo,ahorro,fondo,12,2.30,2,500,penalizada,true,Fondo conservador de ejemplo con riesgo medio
+P007,Hipoteca Fija 20A Demo,hipoteca,fija,240,3.10,2,60000,no_aplica,true,Oferta hipotecaria fija de ejemplo
+P008,Hipoteca Fija 30A Demo,hipoteca,fija,360,3.45,2,60000,no_aplica,true,Oferta hipotecaria fija de ejemplo
+P009,Hipoteca Variable Demo,hipoteca,variable,300,2.85,3,50000,no_aplica,true,Oferta variable de ejemplo con riesgo medio-alto
+P010,Hipoteca Mixta Demo,hipoteca,mixta,300,2.95,2,55000,no_aplica,true,Oferta mixta de ejemplo
+P011,Cuenta Ahorro Joven Demo,ahorro,cuenta,0,,1,0,inmediata,true,Tipo pendiente de confirmar: valor ausente a propósito
+P012,Depósito 36M Demo,ahorro,deposito,36,3.15,1,7000,penalizada,true,Depósito a tres años de ejemplo
+P013,Depósito Promo Demo,ahorro,deposito,12,2.60,1,1500,penalizada,false,Campaña cerrada: no disponible
+P014,Depósito Premium Demo,ahorro,deposito,24,3.40,1,50000,penalizada,true,Importe mínimo alto: debe quedar fuera del filtro
+P015,Cuenta Ahorro Empresa Demo,ahorro,cuenta,0,0.80,1,0,inmediata,true,Cuenta para empresa de ejemplo
+P016,Hipoteca Fija 30A Sucursal Demo,hipoteca,fija,360,3.45,2,60000,no_aplica,true,Misma condiciones que P008: sirve para ilustrar empates
