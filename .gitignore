@@ -16,6 +16,10 @@ venv/
 .obsidian/plugins/
 .trash/
 
+# Skills instaladas en el workspace (se generan desde skills/, fuente de verdad)
+.gemini/skills/
+.agents/skills/
+
 # Ficheros temporales de Office / Excel
 ~$*
 *.tmp
