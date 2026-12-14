@@ -62,13 +62,19 @@ afecta a las licencias del equipo**.
    Gems en la web u otra? La respuesta cambia el mecanismo de carga.
 2. Si usan Gemini CLI: versión instalada y si tiene Agent Skills habilitadas
    (comprobar con `gemini skills list --all`).
-3. Si usan Gems: no hay evidencia oficial de carga automática de skills; habría
-   que pegar instrucciones y subir archivos a Knowledge a mano.
-4. Permisos del directorio de usuario (`~/.gemini/skills`) en los equipos
-   corporativos y compatibilidad con Directories/`symlink` en Windows.
-5. Si Antigravity CLI sustituye a Gemini CLI en sus licencias, hay que verificar
+3. **¿Llegan `references/` y los scripts al asistente?** En Gemini CLI, al activar
+   una skill se inyecta el cuerpo de `SKILL.md` y se concede acceso al directorio
+   de la skill (por tanto `references/` debería ser legible); los scripts del repo
+   (`scripts/*.py`) solo llegan si el workspace/repo está accesible en la sesión.
+   Esto hay que validarlo en el entorno real del equipo (CLI vs Gems web).
+4. Si usan Gems: no hay evidencia oficial de carga automática de skills; habría
+   que pegar instrucciones y subir archivos a Knowledge a mano (y no hay ejecución
+   local de scripts garantizada en esa superficie).
+5. Permisos del directorio de usuario (`~/.gemini/skills`) en los equipos
+   corporativos y compatibilidad con directorios/`symlink` en Windows.
+6. Si Antigravity CLI sustituye a Gemini CLI en sus licencias, hay que verificar
    su mecanismo de skills antes de dar por buena la instalación automática.
-6. Nivel de consentimiento: la CLI pide confirmación al activar una skill; hay
+7. Nivel de consentimiento: la CLI pide confirmación al activar una skill; hay
    que validar si ese flujo es aceptable en el equipo.
 
 **No suponer** que Gems lee `~/.gemini/skills` ni que la app web carga carpetas
