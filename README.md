@@ -1,14 +1,16 @@
-# Skills del equipo — demo
+# Skills bancarias (demo)
 
-Repo de ejemplo para gestionar *skills* de conocimiento bancario con git como fuente
-de verdad, en lugar de compartir zips por Drive.
+Demo de cómo un equipo gestiona *skills* de conocimiento bancario con git como
+fuente de verdad (en lugar de zips en Drive). Este repo contiene **solo skills**
+(+ datos de ejemplo, scripts y evaluación). La documentación general del equipo
+(wiki, Obsidian, Drive) vive aparte.
 
-- Una carpeta por skill: `skills/<nombre>/SKILL.md`.
-- Los datos se referencian por clave de config, nunca por ruta fija.
-- `docs/` se lee en GitHub y se abre como vault de Obsidian: [índice](docs/index.md).
-- Datos **sintéticos y educativos**; no es asesoramiento financiero.
+- Una carpeta por skill, autocontenida: `skills/<nombre>/SKILL.md` + `references/`.
+- Datos por clave de config, nunca por ruta fija (`config.yaml` local, no versionado).
+- Ranking calculado por código determinista (`scripts/rank_options.py`), no por el modelo.
+- Datos incluidos: **sintéticos y educativos**; no es asesoramiento financiero.
 
-## Instalación (menos de 5 minutos)
+## Instalación (< 5 minutos)
 
 Requisitos: Python 3.10+ y git.
 
@@ -17,46 +19,48 @@ git clone https://github.com/Krajot/obsidian-skills-repo.git
 cd obsidian-skills-repo
 python -m pip install -r requirements.txt
 copy config.example.yaml config.yaml    # macOS/Linux: cp config.example.yaml config.yaml
-python scripts/load_data.py --check     # verifica los ficheros configurados
-python install.py --dry-run             # describe los cambios
-python install.py                       # instala o actualiza las skills
+python scripts/load_data.py --check
+python scripts/check_skills.py
+python install.py --dry-run
+python install.py
 ```
 
-Si tus datos están en Drive, cambia `data.base_path` en `config.yaml`
-([gestión de datos](docs/gestion-de-datos.md)). Antes de instalar, lee
-[integración con Gemini](docs/gemini-integracion.md): distingue lo verificado
-de lo pendiente de confirmar con el equipo.
+Antes de instalar, lee `notes/gemini-integracion.md` (verificado vs. pendiente).
 
 ## Actualizar
 
 ```bash
 git pull
 python scripts/load_data.py --check
+python scripts/check_skills.py
 python install.py            # idempotente
 ```
 
-En Gemini CLI usa `/skills list` o `/skills reload` si no aparece una skill.
+## Evaluación manual
 
-## Contribuir una skill
+Preguntas de ejemplo en `evals/preguntas.yaml`. Ejecútalas a mano contra Gemini
+(con las skills instaladas) y marca PASS/FAIL según `puntos_clave` y si debía
+invocar `rank_options.py`. No hay automatización verificada en esta fase; si se
+confirma un método sencillo con la API de Gemini, se documentará aquí.
 
-1. Copia `skills/_template/` a `skills/mi-nueva-skill/`.
-2. Rellena `SKILL.md`; referencia datos por clave y añade el aviso de datos sintéticos.
-3. Ejecuta `python scripts/load_data.py --check` y `python -m unittest discover -s tests`.
-4. Abre un PR o avisa al responsable. Guía sin git: [cómo añadir una skill](docs/como-anadir-una-skill.md).
+## Contribuir / mantener
 
-## Mapa del repo
+Guía paso a paso (no técnica): [CONTRIBUTING.md](CONTRIBUTING.md). Cambios en
+criterios, ponderaciones o contenido normativo: los revisa una persona antes de `main`.
+
+## Mapa
 
 | Ruta | Contenido |
 |---|---|
-| `skills/` | Una carpeta por skill (`SKILL.md`) |
-| `scripts/` | `load_data.py` y `rank_options.py` (ranking determinista) |
-| `config/criterios.yaml` | Pesos y filtros del ranking (versionados) |
-| `tests/` | Casos de resultado conocido |
+| `skills/` | Skills autocontenidas (`SKILL.md` + `references/`) |
+| `scripts/` | `load_data.py`, `rank_options.py`, `check_skills.py` |
+| `config/criterios.yaml` | Pesos/filtros de ranking (versionado) |
 | `data/sample/` | CSV sintéticos |
-| `docs/` | Vault de Obsidian |
+| `evals/preguntas.yaml` | Preguntas de evaluación manual |
+| `tests/` | Tests del ranking |
+| `notes/` | Notas técnicas (integración Gemini) |
 
 ## Seguridad
 
-Nunca subas `config.yaml`, credenciales ni datos reales: `config.yaml` está en
-`.gitignore`. Los datos grandes, Excel o sensibles se quedan en Drive y se
-configuran por ruta local. El ranking lo calcula el script, no el modelo.
+Nunca subas `config.yaml`, credenciales ni datos reales (`.gitignore`). Datos
+grandes/sensibles van en Drive y se configuran por ruta local.

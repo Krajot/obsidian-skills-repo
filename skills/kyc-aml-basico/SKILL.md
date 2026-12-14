@@ -1,69 +1,60 @@
 ---
 name: kyc-aml-basico
-description: Resume conceptos básicos de KYC y prevención de blanqueo de capitales (AML), y ayuda a clasificar el nivel de diligencia según el tipo de producto del catálogo.
+description: Resume conceptos básicos de KYC/AML y orienta el nivel de diligencia según el tipo de producto del catálogo; no automatiza decisiones ni sustituye a cumplimiento.
+responsable: Equipo de Cumplimiento (demo)
+ultima_revision: 2026-12-14
+revisar_antes_de: 2027-06-14
+fuentes:
+  - titulo: Catálogo sintético del repo (contexto de producto)
+    url_o_ruta: data/sample/catalogo_productos.csv
+    consultada: "2026-12-14"
+datos:
+  - catalogo_productos
 ---
 
 # KYC y AML básico
 
-Explica, con fines educativos, qué es la debida diligencia del cliente y cómo el tipo
-de producto puede influir en el nivel de revisión. No sustituye los procedimientos
-internos ni la normativa aplicable.
+Skill autocontenida y educativa sobre debida diligencia del cliente. No decide
+sobre clientes reales ni sustituye procedimientos internos.
 
 ## Cuándo usar esta skill
 
-- Hay que explicar por qué se piden determinados documentos a un cliente.
-- Hay que decidir qué nivel de diligencia (simplificada, estándar o reforzada)
-  corresponde de forma orientativa a un tipo de producto.
-- Hay que preparar preguntas de calidad sobre origen de fondos u operativa.
+- Explicar por qué se piden documentos (KYC) y qué es el enfoque basado en riesgo.
+- Orientar el nivel de diligencia (simplificada/estándar/reforzada) por tipo de producto.
+- Preparar preguntas sobre origen de fondos y señales de alerta.
 
-No usar para aprobar altas, cerrar alertas, decidir sobre personas concretas ni
-interpretar normativa vigente sin revisión del área de cumplimiento.
+No usar para aprobar altas, cerrar alertas ni interpretar normativa vigente.
 
-## Información clave
+## Pasos / criterios
 
-- **KYC (Know Your Customer)**: identificar al cliente, verificar su identidad y
-  entender la relación de negocio.
-- **Debida diligencia (CDD)**: medidas estándar de identificación y seguimiento.
-  Puede ser **simplificada** (riesgo bajo) o **reforzada** (mayor riesgo).
-- **Titular real**: persona física que controla una entidad o en cuyo beneficio se
-  opera. En la demo se menciona como concepto; no hay datos de personas reales.
-- **Origen de fondos vs. origen del patrimonio**: de dónde vienen los fondos de una
-  operación concreta frente al patrimonio acumulado.
-- **Señales de alerta**: operativas fraccionadas, prisa anómala, incongruencia entre
-  perfil y actividad, uso de terceros no justificado.
-- **Enfoque basado en riesgo**: a mayor riesgo, más verificación y seguimiento.
-- **Principio de no tipología**: ningún producto es seguro o sospechoso por sí mismo;
-  el contexto y el perfil determinan el riesgo.
+1. Resumir el caso (producto, perfil declarado, señales observadas) sin datos personales reales.
+2. Verificar que el catálogo es legible: `python scripts/load_data.py --check`.
+3. Identificar tipo de producto en `data.catalogo_productos` (solo contexto).
+4. Clasificar diligencia **orientativa** con la matriz de `references/criterios-kyc.md`.
+5. Separar hechos de interpretaciones; listar documentación/preguntas pendientes.
+6. Indicar cuándo escalar a cumplimiento. **No hay ranking automático** en esta skill.
 
 ## Fuentes de datos
 
-| Clave | Contenido | Uso en esta skill |
+| Clave | Contenido | Uso |
 |---|---|---|
-| `data.catalogo_productos` | Catálogo sintético con tipo de producto y nivel de riesgo educativo | Orientar el nivel de diligencia por tipo de producto |
+| `data.catalogo_productos` | Catálogo sintético (tipo/riesgo educativo) | Contexto del producto |
 
-La ruta se resuelve desde `config.yaml`; no uses rutas fijas.
-
-Procedimiento orientativo de esta demo:
-
-```bash
-python scripts/load_data.py --check   # confirma que el catálogo se puede leer
-```
-
-No hay ranking en esta skill: la clasificación de riesgo de un cliente **no** se
-automatiza con un script en esta fase y requiere criterio humano.
+Rutas resueltas desde `config.yaml`; nunca rutas fijas. Detalle columnas:
+`references/datos-catalogo-productos.md`.
 
 ## Formato de respuesta esperado
 
-1. Resumen del caso en 2-3 líneas (producto, perfil declarado, señales observadas).
-2. Nivel de diligencia **orientativo** y motivos.
-3. Documentación o preguntas adicionales recomendadas.
-4. Señales de alerta detectadas, separando hechos de interpretaciones.
-5. Derivación: cuándo debe intervenir cumplimiento.
+1. Resumen del caso (2-3 líneas).
+2. Nivel de diligencia orientativo y motivos.
+3. Documentación/preguntas recomendadas.
+4. Señales de alerta (hechos vs. interpretación).
+5. Derivación a cumplimiento cuando aplique.
 
 ## Límites y avisos
 
 - Información **de ejemplo con datos sintéticos**; no constituye asesoramiento
   financiero, legal ni de cumplimiento normativo.
-- No tomes decisiones sobre clientes reales ni sustituyas los procedimientos internos.
-- No solicites ni pegues datos personales reales en el repositorio o en el chat.
-- Ante cualquier duda de normativa o de una operación concreta, deriva a cumplimiento.
+- No tomar decisiones sobre clientes reales ni sustituir procedimientos internos.
+- No solicitar ni pegar datos personales reales.
+- Ante duda normativa u operación concreta: derivar a cumplimiento.

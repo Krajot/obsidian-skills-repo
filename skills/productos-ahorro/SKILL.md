@@ -1,69 +1,68 @@
 ---
 name: productos-ahorro
 description: Compara y ranquea productos de ahorro (cuentas, depósitos, fondos conservadores) con criterios configurables de rentabilidad, liquidez y riesgo; usa el catálogo y los tipos de interés configurados.
+responsable: Equipo de Producto (demo)
+ultima_revision: 2026-12-14
+revisar_antes_de: 2027-06-14
+fuentes:
+  - titulo: Catálogo y tipos sintéticos del repo
+    url_o_ruta: data/sample/catalogo_productos.csv
+    consultada: "2026-12-14"
+datos:
+  - catalogo_productos
+  - tipos_interes
 ---
 
 # Productos de ahorro
 
-Ayuda a un banquero a **explicar y comparar** productos de ahorro de un catálogo
-sintético. El ranking lo calcula un script determinista; el asistente lo presenta.
+Skill autocontenida para comparar productos de ahorro del catálogo sintético. El
+ranking lo calcula un script determinista; el asistente lo presenta y explica.
 
 ## Cuándo usar esta skill
 
-- Un cliente pregunta qué producto de ahorro encaja mejor con un objetivo y un plazo.
-- Hay que comparar varias opciones y justificar el orden con criterios explícitos.
-- Hay que explicar la diferencia entre disponibilidad inmediata, plazo fijo y riesgo.
+- El cliente quiere comparar opciones de ahorro por objetivo/plazo.
+- Hay que justificar un orden con criterios explícitos (rentabilidad, plazo, riesgo).
+- Hay que explicar liquidez, plazo y riesgo de forma educativa.
 
-No usar para recomendar productos de inversión complejos, para abrir productos ni
-para calcular rentabilidades futuras garantizadas.
+No usar para inversión compleja, apertura de productos ni promesas de rentabilidad.
 
-## Información clave
+## Pasos / criterios
 
-- **Liquidez**: capacidad de disponer del dinero sin penalización. Una cuenta a la
-  vista suele ser líquida; un depósito a plazo puede penalizar la cancelación.
-- **Rentabilidad**: en la demo se aproxima con el tipo de interés anual (TIN) del
-  producto. No incluye comisiones ni impuestos salvo que el catálogo lo indique.
-- **Riesgo**: escala educativa (bajo, medio, alto). Los productos conservadores de
-  la demo se consideran de riesgo bajo o medio.
-- **Horizonte**: el plazo del producto debe ser compatible con el objetivo del
-  cliente; un plazo mayor no es mejor si el cliente necesita el dinero antes.
-- **Diversificación**: repartir el ahorro entre liquidez y plazo reduce la
-  dependencia de una sola decisión.
+1. Confirmar objetivo, horizonte y restricciones (importe mínimo, liquidez).
+2. Verificar datos: `python scripts/load_data.py --check`.
+3. Obtener ranking (no calcularlo a mano):
+   ```bash
+   python scripts/rank_options.py --profile ahorro --json
+   ```
+4. Presentar top 3 con desglose por criterio y listar excluidos con motivo.
+5. Explicar por qué una opción supera a otra citando criterios, pesos y fecha de datos.
+6. Si cambian prioridades del cliente, proponer cambio de pesos en
+   `config/criterios.yaml` (queda en git), no improvisar.
+
+Detalle de criterios y columnas: `references/criterios-ahorro.md` y
+`references/datos-catalogo-productos.md`.
 
 ## Fuentes de datos
 
-| Clave | Contenido | Uso en esta skill |
+| Clave | Contenido | Uso |
 |---|---|---|
-| `data.catalogo_productos` | Catálogo sintético: id, nombre, tipo, plazo, riesgo, importe mínimo, disponibilidad | Filtrar y ranquear opciones |
-| `data.tipos_interes` | Tipos de interés sintéticos por producto y fecha | Aportar contexto de rentabilidad |
+| `data.catalogo_productos` | Catálogo sintético (tipo, plazo, TIN, riesgo, mínimo, disponibilidad) | Filtrar y ranquear |
+| `data.tipos_interes` | Tipos sintéticos por producto/fecha | Contexto de rentabilidad |
 
-Los ficheros se resuelven desde `config.yaml` (`data.base_path`). No uses rutas fijas.
-
-Para obtener el ranking:
-
-```bash
-python scripts/rank_options.py --dataset catalogo_productos --json
-```
-
-Pesos y filtros: `config/criterios.yaml`. Si el cliente cambia sus prioridades,
-propón el cambio de pesos como una decisión explícita, no lo improvises.
+Rutas resueltas desde `config.yaml`; nunca rutas fijas.
 
 ## Formato de respuesta esperado
 
-1. Una frase con el objetivo y las restricciones indicadas por el cliente.
-2. Tabla del **top 3** con: posición, producto, puntuación total, desglose por
-   criterio y motivos de exclusión de los descartados.
-3. Explicación de **por qué** una opción queda por encima de otra, citando los
-   criterios y pesos usados y la fecha de los datos.
-4. Avisos: qué información falta y qué preguntas harían falta para afinar.
-
-Presenta el resultado del script **sin reordenar ni recalcular**. Si detectas un
-error en los datos, indícalo en lugar de corregirlo por tu cuenta.
+1. Objetivo y restricciones del cliente.
+2. Tabla top 3: posición, producto, puntos, desglose por criterio.
+3. Excluidos y motivo explícito.
+4. Explicación comparativa + criterios/pesos/fecha citados.
+5. Preguntas pendientes (no inventar datos).
 
 ## Límites y avisos
 
 - Información **de ejemplo con datos sintéticos**; no constituye asesoramiento
-  financiero. No prometas rentabilidades ni garantices disponibilidad.
-- No inventes productos, tipos ni condiciones que no estén en los datos.
-- No sustituyas la ficha oficial del producto ni la evaluación de idoneidad.
-- Deriva a un especialista si hay dudas fiscales, de garantías o de protección de datos.
+  financiero. No prometer rentabilidades ni garantizar disponibilidad.
+- No inventar productos, tipos ni condiciones fuera de los datos.
+- No sustituir la ficha oficial del producto ni la evaluación de idoneidad.
+- Derivar a especialista ante dudas fiscales, de garantías o de protección de datos.

@@ -1,71 +1,67 @@
 ---
 name: credito-hipotecario
-description: Explica conceptos básicos de crédito hipotecario, estima la carga de una cuota con tipos sintéticos y compara ofertas del catálogo usando criterios configurables.
+description: Explica conceptos básicos de hipotecas, estima cuotas con la fórmula francesa y compara ofertas del catálogo usando un ranking determinista por criterios versionados.
+responsable: Equipo de Riesgo/Producto (demo)
+ultima_revision: 2026-12-14
+revisar_antes_de: 2027-06-14
+fuentes:
+  - titulo: Catálogo y tipos sintéticos del repo
+    url_o_ruta: data/sample/catalogo_productos.csv
+    consultada: "2026-12-14"
+datos:
+  - catalogo_productos
+  - tipos_interes
 ---
 
 # Crédito hipotecario
 
-Apoya la conversación sobre financiación de vivienda con conceptos educativos y una
-comparación reproducible de ofertas sintéticas.
+Skill autocontenida para comparar ofertas hipotecarias sintéticas y explicar la
+decisión. El ranking lo calcula un script; el asistente no reordena ni recalcula.
 
 ## Cuándo usar esta skill
 
-- Hay que explicar tipos fijos, variables y mixtos, y cómo afectan a la cuota.
-- Hay que comparar varias ofertas hipotecarias del catálogo con criterios explícitos.
-- Hay que estimar la cuota de una hipoteca con un capital, plazo y tipo dados.
+- Explicar diferencias entre hipoteca fija, variable y mixta.
+- Comparar ofertas del catálogo con criterios explícitos.
+- Estimar una cuota orientativa (simulación).
 
 No usar para aprobar operaciones, valorar inmuebles ni dar asesoramiento fiscal.
 
-## Información clave
+## Pasos / criterios
 
-- **Capital**: importe financiado. La entrada reduce el capital y suele mejorar las
-  condiciones, pero no siempre el tipo.
-- **Plazo**: a más plazo, cuota menor pero más intereses totales.
-- **Tipo fijo**: cuota estable; protege de subidas pero suele ser más caro al inicio.
-- **Tipo variable**: referencia + diferencial; la cuota cambia con el índice.
-- **Tipo mixto**: periodo inicial fijo y después variable.
-- **Ratio de esfuerzo**: cuota mensual / ingresos netos. En la demo se usa como
-  referencia educativa; los umbrales reales dependen de la entidad y la normativa.
-- **Costes adicionales**: tasación, seguros, comisiones y gastos de formalización
-  deben sumarse al coste total, no solo al tipo.
+1. Recoger datos de partida: capital, plazo, tipo, ingresos (si los hay).
+2. Estimar cuota con fórmula francesa: `cuota = C * i / (1 - (1+i)^-n)` (i mensual, n meses).
+   Indicar que es simulación, sin todos los costes.
+3. Verificar datos: `python scripts/load_data.py --check`.
+4. Obtener ranking determinista:
+   ```bash
+   python scripts/rank_options.py --profile hipotecas --json
+   ```
+5. Presentar top 3 con desglose por criterio y excluidos con motivo.
+6. Citar criterios, pesos (`config/criterios.yaml`) y fecha de los datos. No
+   reordenar ni recalcular.
 
-La cuota se estima con la fórmula francesa (sistema de amortización francés):
-
-`cuota = capital * i / (1 - (1 + i)^-n)`, con `i` = tipo mensual y `n` = meses.
+Detalle: `references/criterios-hipoteca.md`, `references/datos-catalogo-productos.md`.
 
 ## Fuentes de datos
 
-| Clave | Contenido | Uso en esta skill |
+| Clave | Contenido | Uso |
 |---|---|---|
-| `data.tipos_interes` | Tipos sintéticos por producto y fecha | Comparar coste relativo |
-| `data.catalogo_productos` | Ofertas sintéticas: plazo, tipo, riesgo, importe mínimo | Filtrar y ranquear ofertas |
+| `data.catalogo_productos` | Ofertas sintéticas (tipo, plazo, TIN, riesgo, mínimo) | Filtrar y ranquear |
+| `data.tipos_interes` | Tipos sintéticos por producto/fecha | Contexto de coste |
 
-Ambas claves se resuelven desde `config.yaml`; no uses rutas fijas.
-
-Para comparar ofertas:
-
-```bash
-python scripts/rank_options.py --profile hipotecas --json
-```
-
-Los pesos (por ejemplo, menor tipo mejor y menor plazo mejor) están en
-`config/criterios.yaml` y quedan versionados en git.
+Rutas resueltas desde `config.yaml`; nunca rutas fijas.
 
 ## Formato de respuesta esperado
 
-1. Datos de partida: capital, plazo, tipo y supuestos usados.
-2. Estimación de cuota mensual e intereses totales, indicando que es una simulación.
-3. Tabla del top 3 con puntuación y **desglose por criterio**.
-4. Comparación cualitativa fijo vs. variable y riesgos para el cliente.
-5. Siguientes pasos y documentación que habría que revisar.
-
-Presenta el ranking **tal como lo devuelve el script**: no reordenes, no recalcules y
-cita criterios, pesos y fecha de los datos.
+1. Supuestos (capital/plazo/tipo) y cuota estimada (simulación).
+2. Tabla top 3 con puntos y desglose por criterio + excluidos.
+3. Comparación cualitativa (fijo/variable/mixto) y riesgos.
+4. Criterios/pesos/fecha citados; preguntas pendientes.
 
 ## Límites y avisos
 
 - Información **de ejemplo con datos sintéticos**; no constituye asesoramiento
-  financiero ni una oferta vinculante.
-- La simulación no incluye todos los costes ni la evaluación de solvencia.
-- No inventes tipos, ofertas ni condiciones fuera de los datos configurados.
-- Deriva a un especialista para casos con avales, segunda vivienda o dudas legales.
+  financiero ni oferta vinculante.
+- No incluye todos los costes ni evaluación de solvencia.
+- No inventar tipos ni condiciones fuera de los datos.
+- Derivar a especialista en casos con avales, segunda vivienda o dudas legales.

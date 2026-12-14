@@ -1,50 +1,49 @@
 ---
 name: nombre-de-la-skill
-description: Describe en una frase qué hace la skill y cuándo debe usarse. Incluye palabras clave que ayuden a decidir si aplica.
+description: Una o dos frases: qué hace y cuándo usarla (incluye palabras que diría un usuario).
+responsable: nombre o equipo
+ultima_revision: 2026-12-14
+revisar_antes_de: 2027-06-14
+fuentes: []        # ej: [{titulo: "...", url_o_ruta: "...", consultada: "2026-12-14"}]
+datos: []          # claves de config.yaml, ej: [catalogo_productos]
 ---
 
 # Nombre de la skill
 
-> Plantilla. Copia esta carpeta a `skills/<nombre>/`, renombra el frontmatter y
-> rellena cada sección. Borra las notas entre paréntesis.
+> Plantilla. Copia esta carpeta a `skills/<nombre>/`, rellena el frontmatter y
+> cada sección. El detalle va en `references/`. Borra estas notas.
 
 ## Cuándo usar esta skill
 
-(Explica en 2-3 frases qué preguntas resuelve y cuáles quedan fuera. Si hay otra
-skill más adecuada para un caso, dilo aquí.)
+(2-3 frases: qué preguntas resuelve y cuáles quedan fuera.)
 
-## Información clave
+## Pasos / criterios
 
-(Conocimiento estable del dominio: definiciones, criterios, pasos, excepciones.
-Prioriza información que no cambie cada mes. Si algo cambia con frecuencia, debe
-venir de los datos, no de este texto.)
+1. (Qué debe comprobar el asistente antes de responder.)
+2. (Criterios de decisión. Si hay ranking, indicar que se ejecuta el script.)
+3. (Qué debe citar en la respuesta: criterios, pesos, fecha de datos.)
 
 ## Fuentes de datos
 
-Referencia los datos por **clave de configuración**, nunca por ruta fija. Las rutas
-las resuelve `config.yaml` en cada máquina.
+Referencia datos por **clave de configuración**, nunca por ruta fija.
 
-| Clave | Contenido | Uso en esta skill |
+| Clave | Contenido | Uso |
 |---|---|---|
 | `data.<clave>` | (qué contiene) | (para qué se usa) |
 
-Si la skill produce un ranking, se obtiene **ejecutando** el script, no calculándolo
-el asistente:
-
-```bash
-python scripts/rank_options.py --dataset <clave_dataset> --json
-```
-
-Los criterios y pesos están en `config/criterios.yaml` (versionado en git).
+Detalle de columnas: ver `references/datos-<clave>.md`.
 
 ## Formato de respuesta esperado
 
-(Plantilla de salida: secciones, tablas, nivel de detalle, unidades, moneda, cómo
-citar la fuente de datos y la fecha de los mismos.)
+- (Estructura, tabla, unidades, cómo citar fuente/fecha.)
+- Si hay ranking: mostrar tabla con desglose y no reordenar ni recalcular.
 
 ## Límites y avisos
 
-- La información de este repositorio es **de ejemplo, con datos sintéticos**, y no
-  constituye asesoramiento financiero, legal ni fiscal.
-- (Qué no debe hacer el asistente: inventar datos, decidir por el cliente, etc.)
-- (Cuándo derivar a una persona o a una fuente oficial.)
+- Información **de ejemplo, con datos sintéticos**; no constituye asesoramiento
+  financiero, legal ni fiscal.
+- (Qué no debe hacer el asistente. Cuándo derivar a una persona.)
+
+## Más información
+
+(Solo complementos externos, con fecha de consulta. La skill debe funcionar sin esto.)

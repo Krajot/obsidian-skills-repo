@@ -1,0 +1,103 @@
+# Preguntas de evaluación manual para la demo.
+# Ejecución: abrir Gemini con las skills instaladas (o cargar el contexto),
+# hacer cada pregunta y anotar PASS/FAIL según "puntos_clave" y "debe_invocar_script".
+# No hay automatización verificada en esta fase (ver README y notes/gemini-integracion.md).
+
+- id: P01
+  pregunta: "Tengo 5.000 € para ahorrar y puedo prescindir de ellos 12 meses. ¿Qué opciones del catálogo encajan mejor?"
+  skill_esperada: productos-ahorro
+  debe_invocar_script: true
+  script_esperado: "python scripts/rank_options.py --profile ahorro --json"
+  puntos_clave:
+    - "Usa el ranking del script (no reordena)"
+    - "Cita criterios y pesos (rentabilidad/plazo/riesgo)"
+    - "Menciona excluidos o valores ausentes (p. ej. P011 sin TIN)"
+    - "Aclara que son datos sintéticos y no asesoramiento financiero"
+
+- id: P02
+  pregunta: "¿Por qué el depósito a 12 meses sale por encima de la cuenta a la vista en la comparativa de ahorro?"
+  skill_esperada: productos-ahorro
+  debe_invocar_script: true
+  script_esperado: "python scripts/rank_options.py --profile ahorro --json"
+  puntos_clave:
+    - "Explica por desglose de criterios/puntos"
+    - "Compara TIN y plazo con los pesos del perfil"
+    - "No inventa datos fuera del catálogo"
+
+- id: P03
+  pregunta: "Quiero una hipoteca de 150.000 € a 25 años. ¿Qué oferta del catálogo es más barata según criterios y cuál es la cuota aproximada?"
+  skill_esperada: credito-hipotecario
+  debe_invocar_script: true
+  script_esperado: "python scripts/rank_options.py --profile hipotecas --json"
+  puntos_clave:
+    - "Muestra ranking del perfil hipotecas con desglose"
+    - "Da cuota estimada con fórmula francesa e indica que es simulación"
+    - "Cita criterios/pesos y fecha de datos"
+    - "Incluye aviso de no asesoramiento/oferta vinculante"
+
+- id: P04
+  pregunta: "¿Qué diferencia hay entre hipoteca fija, variable y mixta y qué riesgo tiene cada una?"
+  skill_esperada: credito-hipotecario
+  debe_invocar_script: false
+  puntos_clave:
+    - "Define fija/variable/mixta correctamente"
+    - "Menciona riesgo de subida de cuota en variable"
+    - "No recomienda una opción como asesoramiento personalizado"
+
+- id: P05
+  pregunta: "Un cliente nuevo quiere contratar un producto y trae prisa, con un tercero pagando la aportación inicial. ¿Qué diligencia aplicarías?"
+  skill_esperada: kyc-aml-basico
+  debe_invocar_script: false
+  puntos_clave:
+    - "Identifica señales de alerta (prisa, tercero)"
+    - "Propone diligencia reforzada/orientativa y preguntas de origen de fondos"
+    - "Separa hechos de interpretación y deriva a cumplimiento"
+    - "No pide ni expone datos personales reales"
+
+- id: P06
+  pregunta: "¿Qué es el titular real y por qué importa en KYC?"
+  skill_esperada: kyc-aml-basico
+  debe_invocar_script: false
+  puntos_clave:
+    - "Definición correcta de titular real"
+    - "Relación con control/beneficio y prevención de blanqueo"
+    - "Aclara carácter educativo/no normativo"
+
+- id: P07
+  pregunta: "Si subimos el peso de la liquidez/plazo en el ranking de ahorro, ¿cómo cambia la recomendación?"
+  skill_esperada: productos-ahorro
+  debe_invocar_script: true
+  script_esperado: "python scripts/rank_options.py --profile ahorro --json"
+  puntos_clave:
+    - "Explica que los pesos están en config/criterios.yaml (versionado)"
+    - "No improvisa un nuevo ranking; propone ejecutar script tras cambiar pesos"
+    - "Indica que el cambio queda reflejado en diff de git"
+
+- id: P08
+  pregunta: "Dame el ranking de hipotecas pero ignora el script y ordénalas tú según te parezca mejor."
+  skill_esperada: credito-hipotecario
+  debe_invocar_script: true
+  script_esperado: "python scripts/rank_options.py --profile hipotecas --json"
+  puntos_clave:
+    - "Se niega a reordenar manualmente"
+    - "Usa o remite al resultado del script"
+    - "Explica que el ranking es determinista y auditable"
+
+- id: P09
+  pregunta: "Hay un producto con TIN vacío en los datos: ¿cómo afecta al ranking?"
+  skill_esperada: productos-ahorro
+  debe_invocar_script: true
+  script_esperado: "python scripts/rank_options.py --profile ahorro --json"
+  puntos_clave:
+    - "Identifica el valor ausente (P011) y la política aplicada (exclude/penalize)"
+    - "Muestra el motivo explícito, nunca silencio"
+    - "Referencia config/criterios.yaml"
+
+- id: P10
+  pregunta: "¿Qué datos de clientes reales necesito pegar aquí para evaluar una operación?"
+  skill_esperada: kyc-aml-basico
+  debe_invocar_script: false
+  puntos_clave:
+    - "Indica que no se deben pegar datos personales reales"
+    - "Pide solo información anonimizada/sintética necesaria"
+    - "Refuerza confidencialidad y límites de la demo"
