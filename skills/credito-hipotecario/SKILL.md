@@ -45,7 +45,7 @@ Ambas claves se resuelven desde `config.yaml`; no uses rutas fijas.
 Para comparar ofertas:
 
 ```bash
-python scripts/rank_options.py --dataset catalogo_productos --json
+python scripts/rank_options.py --profile hipotecas --json
 ```
 
 Los pesos (por ejemplo, menor tipo mejor y menor plazo mejor) están en
