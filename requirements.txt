@@ -1,0 +1,5 @@
+# Dependencias de la demo. Solo son necesarias para leer YAML y Excel.
+# CSV funciona con la biblioteca estándar.
+PyYAML>=6.0
+pandas>=2.0
+openpyxl>=3.1

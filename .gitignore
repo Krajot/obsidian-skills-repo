@@ -1,0 +1,28 @@
+# Configuración personal (rutas locales, credenciales, preferencias)
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Obsidian: estado local del vault (no la configuración del equipo)
+.obsidian/workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/
+.trash/
+
+# Ficheros temporales de Office / Excel
+~$*
+*.tmp
+*.bak
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
